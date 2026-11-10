@@ -286,7 +286,7 @@
                         <i class="fa-solid fa-triangle-exclamation mr-1"></i> <span id="kpi-critical-count">0</span> Critical
                     </span>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1">Real-time open tickets</p>
+                <p class="text-[10px] text-slate-400 mt-1">Real-time open tickets (<span id="kpi-new-4h-count" class="text-cyan-400 font-semibold">0</span> new &lt;4h)</p>
             </div>
 
             <!-- Weekend OT Scheduled -->
@@ -462,71 +462,127 @@
             </div>
 
             <!-- Active Jobs Table View -->
-            <div id="active-table-wrapper" class="glass-card rounded-xl overflow-hidden border border-slate-800">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
-                            <tr>
-                                <th class="py-3 px-4">Ticket ID, Machine & Zone</th>
-                                <th class="py-3 px-4">Created Dept</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Issue / Task Summary</th>
-                                <th class="py-3 px-4">Priority</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Assigned Tech</th>
-                                <th class="py-3 px-4">Duration</th>
-                                <th class="py-3 px-4 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="active-jobs-tbody" class="divide-y divide-slate-800/60 font-medium"></tbody>
-                    </table>
+            <div id="active-table-wrapper" class="space-y-4">
+                <!-- Separate Section: New Work Orders (Raised Within 4 Hours) -->
+                <div class="glass-card rounded-xl overflow-hidden border border-cyan-500/40 border-l-4 border-l-cyan-500 shadow-lg shadow-cyan-950/20">
+                    <div class="bg-cyan-950/30 border-b border-cyan-500/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 4 Hours)</h3>
+                            <span id="new-jobs-4h-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">0</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock text-cyan-400 mr-1"></i>Automatically moves to ongoing queue after 4 hours</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                                <tr>
+                                    <th class="py-3 px-4">Ticket ID, Machine & Zone</th>
+                                    <th class="py-3 px-4">Created Dept</th>
+                                    <th class="py-3 px-4">Category</th>
+                                    <th class="py-3 px-4">Issue / Task Summary</th>
+                                    <th class="py-3 px-4">Priority</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4">Assigned Tech</th>
+                                    <th class="py-3 px-4">Duration</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="new-active-jobs-tbody" class="divide-y divide-slate-800/60 font-medium"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Standard Section: Ongoing Active Orders (> 4 Hours) & Pending Verification -->
+                <div class="glass-card rounded-xl overflow-hidden border border-slate-800">
+                    <div class="bg-slate-900/60 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-list-check text-blue-400 text-xs"></i>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Ongoing Jobs (&gt; 4 Hours) &amp; Pending Verification</h3>
+                            <span id="other-jobs-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">0</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Active orders on top • Pending Verification at bottom</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                                <tr>
+                                    <th class="py-3 px-4">Ticket ID, Machine & Zone</th>
+                                    <th class="py-3 px-4">Created Dept</th>
+                                    <th class="py-3 px-4">Category</th>
+                                    <th class="py-3 px-4">Issue / Task Summary</th>
+                                    <th class="py-3 px-4">Priority</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4">Assigned Tech</th>
+                                    <th class="py-3 px-4">Duration</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-jobs-tbody" class="divide-y divide-slate-800/60 font-medium"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
             <!-- Active Jobs Kanban Board View -->
-            <div id="active-kanban-wrapper" class="hidden grid grid-cols-1 md:grid-cols-4 gap-3">
-                <div class="glass-card rounded-xl p-3 border border-slate-800">
+            <div id="active-kanban-wrapper" class="hidden space-y-4">
+                <!-- Separate New Jobs Strip (< 4 Hours) -->
+                <div class="glass-card rounded-xl p-3 border border-cyan-500/40 border-l-4 border-l-cyan-500">
                     <div class="flex items-center justify-between mb-3 px-1">
                         <div class="flex items-center space-x-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
-                            <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Assigned</h3>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <h3 class="font-bold text-xs uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 4 Hours)</h3>
                         </div>
-                        <span id="kanban-count-assigned" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
+                        <span id="kanban-count-new-4h" class="px-2 py-0.5 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-800 rounded-full font-bold">0</span>
                     </div>
-                    <div id="kanban-col-assigned" class="space-y-3 min-h-[250px]"></div>
+                    <div id="kanban-col-new-4h" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 min-h-[70px]"></div>
                 </div>
 
-                <div class="glass-card rounded-xl p-3 border border-slate-800">
-                    <div class="flex items-center justify-between mb-3 px-1">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                            <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">In Progress</h3>
+                <!-- Standard Status Columns (> 4 Hours & Pending Verification) -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div class="glass-card rounded-xl p-3 border border-slate-800">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                                <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Assigned</h3>
+                            </div>
+                            <span id="kanban-count-assigned" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
                         </div>
-                        <span id="kanban-count-in-progress" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
+                        <div id="kanban-col-assigned" class="space-y-3 min-h-[250px]"></div>
                     </div>
-                    <div id="kanban-col-in-progress" class="space-y-3 min-h-[250px]"></div>
-                </div>
 
-                <div class="glass-card rounded-xl p-3 border border-slate-800">
-                    <div class="flex items-center justify-between mb-3 px-1">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                            <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Pending Parts</h3>
+                    <div class="glass-card rounded-xl p-3 border border-slate-800">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">In Progress</h3>
+                            </div>
+                            <span id="kanban-count-in-progress" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
                         </div>
-                        <span id="kanban-count-pending" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
+                        <div id="kanban-col-in-progress" class="space-y-3 min-h-[250px]"></div>
                     </div>
-                    <div id="kanban-col-pending" class="space-y-3 min-h-[250px]"></div>
-                </div>
 
-                <div class="glass-card rounded-xl p-3 border border-slate-800">
-                    <div class="flex items-center justify-between mb-3 px-1">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Pending Verify</h3>
+                    <div class="glass-card rounded-xl p-3 border border-slate-800">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+                                <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Pending Parts</h3>
+                            </div>
+                            <span id="kanban-count-pending" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
                         </div>
-                        <span id="kanban-count-pending-verify" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
+                        <div id="kanban-col-pending" class="space-y-3 min-h-[250px]"></div>
                     </div>
-                    <div id="kanban-col-pending-verify" class="space-y-3 min-h-[250px]"></div>
+
+                    <div class="glass-card rounded-xl p-3 border border-slate-800">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-300">Pending Verify</h3>
+                            </div>
+                            <span id="kanban-count-pending-verify" class="px-2 py-0.5 text-[10px] bg-slate-800 rounded-full font-bold text-slate-400">0</span>
+                        </div>
+                        <div id="kanban-col-pending-verify" class="space-y-3 min-h-[250px]"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1436,26 +1492,6 @@
                 </div>
                 <p class="text-slate-300 text-[11px] leading-relaxed">Connected to project <code class="text-amber-300">sml-mmt-nov</code>. All updates sync in real time across sessions.</p>
             </div>
-            </div>
-
-            <!-- Dynamic Diagnostic Status Box -->
-            <div id="syncDiagnosticBox" class="p-3.5 bg-blue-950/40 border border-blue-800/60 rounded-xl space-y-1.5">
-                <div class="font-bold text-blue-300 flex items-center space-x-2">
-                    <i class="fa-solid fa-cloud-arrow-up text-blue-400"></i>
-                    <span>Firebase Cloud Connected</span>
-                </div>
-                <p class="text-slate-300 text-[11px] leading-relaxed">Connected to project <code class="text-amber-300">sml-maintenance1</code>. All updates sync in real time across sessions.</p>
-            </div>
-            </div>
-
-            <!-- Dynamic Diagnostic Status Box -->
-            <div id="syncDiagnosticBox" class="p-3.5 bg-blue-950/40 border border-blue-800/60 rounded-xl space-y-1.5">
-                <div class="font-bold text-blue-300 flex items-center space-x-2">
-                    <i class="fa-solid fa-cloud-arrow-up text-blue-400"></i>
-                    <span>Firebase Cloud Connected</span>
-                </div>
-                <p class="text-slate-300 text-[11px] leading-relaxed">Connected to project <code class="text-amber-300">sml-maintenance</code>. All updates sync in real time across sessions.</p>
-            </div>
 
             <div class="p-3.5 bg-factory-900 border border-slate-800 rounded-xl space-y-2">
                 <label class="block font-bold text-slate-200">Firebase Configuration JSON</label>
@@ -1713,6 +1749,73 @@
                 .replace(/\n/g, '\\n');
         }
 
+        // Toast Notification Helper
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: {
+                    bg: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                    icon: 'fa-circle-check text-emerald-400'
+                },
+                warning: {
+                    bg: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+                    icon: 'fa-triangle-exclamation text-amber-400'
+                },
+                danger: {
+                    bg: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                    icon: 'fa-circle-exclamation text-rose-400'
+                },
+                error: {
+                    bg: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                    icon: 'fa-circle-exclamation text-rose-400'
+                },
+                info: {
+                    bg: 'bg-blue-950/95 border-blue-500/50 text-blue-200',
+                    icon: 'fa-circle-info text-blue-400'
+                }
+            };
+
+            const cfg = styles[type] || styles.info;
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center space-x-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 max-w-sm ${cfg.bg}`;
+
+            const iconEl = document.createElement('i');
+            iconEl.className = `fa-solid ${cfg.icon} text-sm shrink-0`;
+
+            const textEl = document.createElement('span');
+            textEl.className = 'flex-1 leading-snug';
+            textEl.textContent = message;
+
+            let removed = false;
+            const dismissToast = () => {
+                if (removed) return;
+                removed = true;
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            };
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'text-slate-400 hover:text-white ml-2 shrink-0';
+            closeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            closeBtn.onclick = dismissToast;
+
+            toast.appendChild(iconEl);
+            toast.appendChild(textEl);
+            toast.appendChild(closeBtn);
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(dismissToast, 3500);
+        }
+
         // Storage Helper Wrappers
         function getSafeStorage(key) {
             try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1745,27 +1848,26 @@
             'admin': { pwd: 'admin123', name: 'Plant Executive Manager', dept: 'Management', role: 'MANAGEMENT', avatarBg: 'bg-emerald-600' }
         };
 
-        const _now = new Date();
-        const _todayDateStr = _now.toISOString().slice(0, 10);
-        const _todayIso = _now.toISOString();
-
-        const _yesterdayDate = new Date(_now.getTime() - 1 * 24 * 3600 * 1000);
-        const _yesterdayDateStr = _yesterdayDate.toISOString().slice(0, 10);
-
-        const _threeDaysAgoDate = new Date(_now.getTime() - 3 * 24 * 3600 * 1000);
-        const _threeDaysAgoDateStr = _threeDaysAgoDate.toISOString().slice(0, 10);
-
+        // Default structural entries only (all initial sample operational data cleared)
         const defaultEquipmentList = [
-            { id: 'EQ-000', name: 'General Workshop / Non-Equipment Task', zone: 'Workshop / General', status: 'Operational', lastService: _threeDaysAgoDateStr },
-            { id: 'EQ-101', name: 'CNC Milling Center A', zone: 'Machining Bay', status: 'Operational', lastService: _yesterdayDateStr },
-            { id: 'EQ-102', name: '500T Hydraulic Press', zone: 'Stamping Dept', status: 'Operational', lastService: _todayDateStr },
-            { id: 'EQ-103', name: 'Robotic Weld Cell 4', zone: 'Assembly Line 1', status: 'Operational', lastService: _threeDaysAgoDateStr },
-            { id: 'EQ-104', name: 'Conveyor Drive Motor B', zone: 'Packaging Line', status: 'Operational', lastService: _todayDateStr },
-            { id: 'EQ-105', name: 'Injection Molding M04', zone: 'Plastics Line', status: 'Operational', lastService: _yesterdayDateStr },
-            { id: 'EQ-106', name: 'Air Compressor Unit 2', zone: 'Utility Room', status: 'Operational', lastService: _threeDaysAgoDateStr }
+            { id: 'EQ-000', name: 'General Workshop / Non-Equipment Task', zone: 'Workshop / General', status: 'Operational', lastService: 'N/A' }
         ];
 
         const defaultTechnicianList = [
+            'Unassigned'
+        ];
+
+        const defaultActiveJobs = [];
+        const defaultPmSchedules = [];
+        const defaultWeekendOtJobs = [];
+        const defaultCompletedJobs = [];
+
+        // Initial seed identifiers for one-time cleanup of previously cached local/cloud data
+        const INITIAL_SEED_JOB_IDS = new Set(['JOB-9010', 'JOB-9011', 'JOB-9012', 'JOB-9013']);
+        const INITIAL_SEED_PM_IDS = new Set(['PM-201', 'PM-202']);
+        const INITIAL_SEED_OT_IDS = new Set(['OT-101']);
+        const INITIAL_SEED_EQUIP_IDS = new Set(['EQ-101', 'EQ-102', 'EQ-103', 'EQ-104', 'EQ-105', 'EQ-106']);
+        const INITIAL_SEED_TECH_NAMES = new Set([
             'Thushara (Day/Night Elec)',
             'A (Day/Night Elec)',
             'Christy (Electrician)',
@@ -1774,102 +1876,8 @@
             'Kanil (Mechanic)',
             'Athula (Fitter)',
             'Kapila (Mechanic Helper)',
-            'Lasantha (Cutter)',
-            'Unassigned'
-        ];
-
-        const defaultActiveJobs = [
-            {
-                id: 'JOB-9012',
-                equipmentId: 'EQ-101',
-                equipmentName: 'CNC Milling Center A',
-                equipmentZone: 'Machining Bay',
-                createdDept: 'Production',
-                category: 'Breakdown',
-                priority: 'Critical',
-                assignedTo: ['Thushara (Day/Night Elec)', 'Viraj (Mechanic)'],
-                status: 'In Progress',
-                startTime: '08:15 AM',
-                createdIso: new Date(Date.now() - 120 * 60 * 1000).toISOString(),
-                description: 'Spindle bearing vibration and excessive heating during heavy roughing cut.'
-            },
-            {
-                id: 'JOB-9013',
-                equipmentId: 'EQ-102',
-                equipmentName: '500T Hydraulic Press',
-                equipmentZone: 'Stamping Dept',
-                createdDept: 'Maintenance',
-                category: 'Modification',
-                priority: 'Medium',
-                assignedTo: ['Ruwan (Electrician)'],
-                status: 'Assigned',
-                startTime: '09:00 AM',
-                createdIso: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
-                description: 'Upgrade safety light curtain sensors and rewire warning beacon interface.'
-            }
-        ];
-
-        const defaultPmSchedules = [
-            { id: 'PM-201', equipmentId: 'EQ-101', equipmentName: 'CNC Milling Center A', frequency: 'Monthly', nextDueDate: '2026-11-20', assignedTech: 'Thushara (Day/Night Elec)', taskDescription: 'Check spindle vibration & replace coolant filters', lastCompleted: _yesterdayDateStr },
-            { id: 'PM-202', equipmentId: 'EQ-102', equipmentName: '500T Hydraulic Press', frequency: 'Weekly', nextDueDate: '2026-11-05', assignedTech: 'Viraj (Mechanic)', taskDescription: 'Hydraulic fluid pressure check & seal leak inspection', lastCompleted: _todayDateStr }
-        ];
-
-        const defaultWeekendOtJobs = [
-            {
-                id: 'OT-101',
-                equipmentId: 'EQ-101',
-                equipmentName: 'CNC Milling Center A',
-                weekendDate: '2026-10-31',
-                shiftType: 'Saturday',
-                shiftHours: 11.9,
-                leadTech: 'Thushara (Day/Night Elec)',
-                supportTechs: ['A (Day/Night Elec)', 'Kapila (Mechanic Helper)'],
-                priority: 'High',
-                jobScope: 'Overhaul main spindle bearings & rewire power terminal block.',
-                status: 'Planned',
-                actualHours: 0,
-                mondayComments: ''
-            }
-        ];
-
-        const defaultCompletedJobs = [
-            {
-                id: 'JOB-9011',
-                equipmentId: 'EQ-102',
-                equipmentName: '500T Hydraulic Press',
-                equipmentZone: 'Stamping Dept',
-                createdDept: 'Production',
-                category: 'Breakdown',
-                technician: 'Viraj (Mechanic)',
-                assignedTo: ['Viraj (Mechanic)'],
-                completedTime: `10:30 AM (${_todayDateStr})`,
-                downtimeMins: 45,
-                costRs: 12500.00,
-                description: 'Hydraulic pressure drop on main cylinder causing slow return stroke.',
-                resolution: 'Replaced blown hydraulic seal ring on main cylinder & topped up fluid level.',
-                verifiedBy: 'Production Supervisor',
-                createdIso: _todayIso,
-                completedIso: _todayIso
-            },
-            {
-                id: 'JOB-9010',
-                equipmentId: 'EQ-101',
-                equipmentName: 'CNC Milling Center A',
-                equipmentZone: 'Machining Bay',
-                createdDept: 'Production',
-                category: 'Breakdown',
-                technician: 'Thushara (Day/Night Elec)',
-                assignedTo: ['Thushara (Day/Night Elec)'],
-                completedTime: `04:15 PM (${_yesterdayDateStr})`,
-                downtimeMins: 90,
-                costRs: 38500.00,
-                description: 'Spindle position feedback error alarming out machine during rapid traverse.',
-                resolution: 'Replaced faulty encoder cable and reset axis zero parameters.',
-                verifiedBy: 'Production Supervisor',
-                createdIso: _now.toISOString(),
-                completedIso: _now.toISOString()
-            }
-        ];
+            'Lasantha (Cutter)'
+        ]);
 
         let currentSessionUser = null;
         let equipmentList = [];
@@ -2229,17 +2237,19 @@
             const filterOtTech = document.getElementById('filter-weekend-ot-tech');
 
             const newJobTechCheckboxes = document.getElementById('new-job-tech-checkboxes');
+            const assignableTechs = technicianList.filter(t => t !== 'Unassigned');
             const optionsHtml = technicianList.map(t => `<option value="${t}">${t}</option>`).join('');
+            const isProdUser = currentSessionUser && currentSessionUser.role === 'PRODUCTION';
             
             if (newJobTechCheckboxes) {
-                newJobTechCheckboxes.innerHTML = technicianList
-                    .filter(t => t !== 'Unassigned')
-                    .map(t => `
+                newJobTechCheckboxes.innerHTML = assignableTechs.length > 0
+                    ? assignableTechs.map(t => `
                         <label class="flex items-center space-x-2 text-slate-300 hover:text-white cursor-pointer p-1 rounded hover:bg-slate-800/60">
-                            <input type="checkbox" name="new-job-tech" value="${t}" class="rounded border-slate-700 bg-factory-900 text-blue-500 focus:ring-blue-500">
+                            <input type="checkbox" name="new-job-tech" value="${t}" ${isProdUser ? 'disabled' : ''} class="rounded border-slate-700 bg-factory-900 text-blue-500 focus:ring-blue-500">
                             <span class="truncate">${t}</span>
                         </label>
-                    `).join('');
+                    `).join('')
+                    : `<div class="col-span-full text-slate-500 text-center py-2">No technicians added yet. Add via Roster &amp; Machines.</div>`;
             }
 
             if (selectPM) selectPM.innerHTML = optionsHtml;
@@ -2250,14 +2260,14 @@
             if (filterOtTech) filterOtTech.innerHTML = filterOptionsHtml;
 
             if (supportCheckboxes) {
-                supportCheckboxes.innerHTML = technicianList
-                    .filter(t => t !== 'Unassigned')
-                    .map((t) => `
+                supportCheckboxes.innerHTML = assignableTechs.length > 0
+                    ? assignableTechs.map((t) => `
                         <label class="flex items-center space-x-2 text-slate-300 hover:text-white cursor-pointer p-1 rounded hover:bg-slate-800/60">
                             <input type="checkbox" name="ot-support-tech" value="${t}" class="rounded border-slate-700 bg-factory-900 text-amber-500 focus:ring-amber-500">
                             <span class="truncate">${t}</span>
                         </label>
-                    `).join('');
+                    `).join('')
+                    : `<div class="col-span-full text-slate-500 text-center py-2">No technicians added yet. Add via Roster &amp; Machines.</div>`;
             }
         }
 
@@ -2315,6 +2325,9 @@
             const criticals = activeJobs.filter(j => j.priority === 'Critical').length;
             if (criticalEl) criticalEl.innerText = criticals;
 
+            const new4hEl = document.getElementById('kpi-new-4h-count');
+            if (new4hEl) new4hEl.innerText = activeJobs.filter(j => isNewJobWithin4Hours(j) && j.status !== 'Pending Verification').length;
+
             const totalDowntimeMins = completedJobs.reduce((acc, curr) => acc + (curr.downtimeMins || 0), 0);
             const hrs = Math.floor(totalDowntimeMins / 60);
             const mins = totalDowntimeMins % 60;
@@ -2323,6 +2336,9 @@
             const totalCostRs = completedJobs.reduce((acc, curr) => acc + (curr.costRs || 0), 0);
             const kpiTotalCostEl = document.getElementById('kpi-total-cost');
             if (kpiTotalCostEl) kpiTotalCostEl.innerText = `Rs. ${totalCostRs.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+            const hdrTrashEl = document.getElementById('hdr-trash-count');
+            if (hdrTrashEl) hdrTrashEl.innerText = deleteLog.length;
         }
 
         /* ================= ACTIVE WORK ORDERS & KANBAN ================= */
@@ -2422,9 +2438,155 @@
             else if (category === 'Routine') prioritySelect.value = 'Low';
         }
 
+        function getJobAgeMs(job) {
+            if (!job || !job.createdIso) return Infinity;
+            const createdMs = new Date(job.createdIso).getTime();
+            if (isNaN(createdMs)) return Infinity;
+            return Math.max(0, Date.now() - createdMs);
+        }
+
+        function isNewJobWithin4Hours(job) {
+            if (!job) return false;
+            const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
+            return getJobAgeMs(job) <= FOUR_HOURS_MS;
+        }
+
+        function formatTimeAgo(ageMs) {
+            if (!isFinite(ageMs) || ageMs < 0) return 'Earlier';
+            const totalMins = Math.floor(ageMs / 60000);
+            if (totalMins < 1) return 'Just now';
+            if (totalMins < 60) return `${totalMins}m ago`;
+            const hrs = Math.floor(totalMins / 60);
+            const mins = totalMins % 60;
+            if (hrs < 24) return mins > 0 ? `${hrs}h ${mins}m ago` : `${hrs}h ago`;
+            const days = Math.floor(hrs / 24);
+            const remHrs = hrs % 24;
+            return remHrs > 0 ? `${days}d ${remHrs}h ago` : `${days}d ago`;
+        }
+
+        function renderActiveJobRow(job, isNewHighlight = false) {
+            const safeJobId = escapeJsStr(job.id);
+            const zone = getJobSection(job);
+            const liveMins = calculateLiveElapsedMins(job);
+            const elapsedFormatted = formatElapsed(liveMins);
+            const timeAgoStr = formatTimeAgo(getJobAgeMs(job));
+            const categoryBadge = getCategoryBadge(job.category || 'Breakdown');
+            const deptBadge = getDeptBadge(job.createdDept || 'Production');
+            
+            let prioBadge = 'bg-slate-800 text-slate-300 border-slate-700';
+            if (job.priority === 'Critical') prioBadge = 'bg-rose-950/80 text-rose-300 border-rose-800/80 pulse-red';
+            else if (job.priority === 'High') prioBadge = 'bg-amber-950/80 text-amber-300 border-amber-800/80';
+            else if (job.priority === 'Medium') prioBadge = 'bg-blue-950/80 text-blue-300 border-blue-800/80';
+
+            const jobTechs = getJobTechs(job);
+            const techBadgesHtml = jobTechs.map(t => `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${t === 'Unassigned' ? 'bg-slate-800 text-slate-400 border border-slate-700' : 'bg-blue-950/80 text-blue-300 border border-blue-800'}"><i class="fa-solid fa-user-gear text-[9px] mr-1"></i>${t}</span>`).join(' ');
+
+            let actionButtonHtml = '';
+            if (job.status === 'Pending Verification') {
+                if (!currentSessionUser || currentSessionUser.role === 'PRODUCTION' || currentSessionUser.role === 'MANAGEMENT') {
+                    actionButtonHtml = `
+                        <div class="flex items-center space-x-1.5 justify-end">
+                            <button onclick="verifyJobCompletion('${safeJobId}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded text-[11px] transition shadow flex items-center" title="Accept & Close Ticket">
+                                <i class="fa-solid fa-check-double mr-1"></i> Verify
+                            </button>
+                            <button onclick="rejectJobResolution('${safeJobId}')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded text-[11px] transition shadow flex items-center" title="Reject fix & restart timer">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reopen
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionButtonHtml = `<span class="text-[10px] text-amber-400 font-semibold bg-amber-950/60 border border-amber-800 px-2 py-0.5 rounded"><i class="fa-solid fa-clock mr-1"></i>Awaiting Verification</span>`;
+                }
+            } else {
+                actionButtonHtml = `
+                    <button onclick="openCompleteModal('${safeJobId}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded text-[11px] transition shadow">
+                        <i class="fa-solid fa-check mr-1"></i> Resolve
+                    </button>
+                `;
+            }
+
+            const isStopped = job.status === 'Pending Verification';
+            const timerHtml = isStopped ? `
+                <span class="inline-flex items-center space-x-1 font-mono text-purple-300 bg-purple-950/60 border border-purple-800/80 px-2 py-0.5 rounded text-[11px]" title="Timer stopped pending Production verification">
+                    <i class="fa-solid fa-pause text-[10px] text-purple-400"></i>
+                    <span>${elapsedFormatted}</span>
+                </span>
+            ` : `
+                <span class="inline-flex items-center space-x-1.5 font-mono text-amber-400 bg-amber-950/40 border border-amber-800/40 px-2 py-0.5 rounded text-[11px]">
+                    <i class="fa-solid fa-stopwatch text-[10px]"></i>
+                    <span>${elapsedFormatted}</span>
+                </span>
+            `;
+
+            const newBadgeHtml = isNewHighlight
+                ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 ml-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse mr-1"></span>NEW • ${timeAgoStr}</span>`
+                : `<span class="text-[10px] text-slate-500 ml-1.5 font-normal">(${timeAgoStr})</span>`;
+
+            return `
+                <tr class="${isNewHighlight ? 'bg-cyan-950/10 hover:bg-cyan-950/25' : 'hover:bg-slate-800/30'} transition">
+                    <td class="py-3 px-4">
+                        <div class="flex items-center flex-wrap gap-y-1">
+                            <span class="font-bold font-mono text-xs ${isNewHighlight ? 'text-cyan-400' : 'text-blue-400'}">${job.id}</span>
+                            ${newBadgeHtml}
+                        </div>
+                        <div class="text-slate-200 font-semibold mt-0.5">${job.equipmentName} <span class="text-slate-500 font-mono text-[11px]">(${job.equipmentId})</span></div>
+                        <div class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${zone}</div>
+                    </td>
+                    <td class="py-3 px-4">${deptBadge}</td>
+                    <td class="py-3 px-4">${categoryBadge}</td>
+                    <td class="py-3 px-4 max-w-xs text-slate-300 truncate" title="${job.description}">${job.description}</td>
+                    <td class="py-3 px-4">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${prioBadge}">
+                            ${job.priority}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4">
+                        ${(currentSessionUser && currentSessionUser.role !== 'PRODUCTION') ? `
+                            <select onchange="updateActiveJobStatus('${safeJobId}', this.value)" class="bg-factory-900 border border-slate-700 rounded px-2 py-1 text-[11px] font-bold ${job.status === 'Pending Verification' ? 'text-amber-300 border-amber-800' : job.status === 'In Progress' ? 'text-blue-300 border-blue-800' : job.status === 'Pending Parts' ? 'text-purple-300 border-purple-800' : 'text-slate-200'} focus:outline-none focus:border-blue-500">
+                                <option value="Assigned" ${job.status === 'Assigned' || job.status === 'Unassigned' ? 'selected' : ''}>Assigned</option>
+                                <option value="In Progress" ${job.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Pending Parts" ${job.status === 'Pending Parts' ? 'selected' : ''}>Pending Parts</option>
+                                <option value="Pending Verification" ${job.status === 'Pending Verification' ? 'selected' : ''}>Pending Verification</option>
+                            </select>
+                        ` : `
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${job.status === 'Pending Verification' ? 'bg-amber-950 text-amber-300 border border-amber-800' : 'bg-slate-800 text-slate-200'}">
+                                ${job.status}
+                            </span>
+                        `}
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center space-x-1.5">
+                            <div class="flex flex-wrap gap-1 max-w-[200px]">${techBadgesHtml}</div>
+                            ${(!currentSessionUser || currentSessionUser.role !== 'PRODUCTION') ? `
+                                <button onclick="openEditJobTechsModal('${safeJobId}')" class="p-1 text-slate-400 hover:text-blue-400 transition" title="Assign / Edit Technicians">
+                                    <i class="fa-solid fa-user-pen text-xs"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4">
+                        ${timerHtml}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end space-x-1.5">
+                            ${actionButtonHtml}
+                            <button onclick="deleteActiveJob('${safeJobId}')" class="p-1 text-slate-400 hover:text-rose-400 transition" title="Cancel Ticket">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
         function renderActiveJobs() {
+            const newTbody = document.getElementById('new-active-jobs-tbody');
             const tbody = document.getElementById('active-jobs-tbody');
+            const newBadge = document.getElementById('new-jobs-4h-badge');
+            const otherBadge = document.getElementById('other-jobs-badge');
+
             const searchVal = (document.getElementById('search-active')?.value || '').toLowerCase();
+            const zoneVal = document.getElementById('filter-active-zone')?.value || 'ALL';
             const prioVal = document.getElementById('filter-active-priority')?.value || 'ALL';
             const statusVal = document.getElementById('filter-active-status')?.value || 'ALL';
             const deptVal = document.getElementById('filter-active-dept')?.value || 'ALL';
@@ -2433,156 +2595,75 @@
 
             const filtered = activeJobs.filter(j => {
                 const techs = getJobTechs(j);
-                const equip = equipmentList.find(e => e.id === j.equipmentId);
-                const zone = equip ? equip.zone : 'Factory Floor';
+                const zone = getJobSection(j);
                 const matchSearch = j.id.toLowerCase().includes(searchVal) || 
                                     j.equipmentName.toLowerCase().includes(searchVal) || 
                                     zone.toLowerCase().includes(searchVal) ||
                                     techs.some(t => t.toLowerCase().includes(searchVal)) ||
                                     j.description.toLowerCase().includes(searchVal);
+                const matchZone = zoneVal === 'ALL' || zone === zoneVal;
                 const matchPrio = prioVal === 'ALL' || j.priority === prioVal;
                 const matchStatus = statusVal === 'ALL' || j.status === statusVal;
                 const matchDept = deptVal === 'ALL' || (j.createdDept || 'Production') === deptVal;
                 const matchCat = catVal === 'ALL' || (j.category || 'Breakdown') === catVal;
                 const matchTech = techVal === 'ALL' || techs.includes(techVal);
-                return matchSearch && matchPrio && matchStatus && matchDept && matchCat && matchTech;
+                return matchSearch && matchZone && matchPrio && matchStatus && matchDept && matchCat && matchTech;
             });
 
-            // Sort so active ongoing jobs come first and 'Pending Verification' jobs move to the bottom
-            filtered.sort((a, b) => {
-                const aIsPV = a.status === 'Pending Verification' ? 1 : 0;
-                const bIsPV = b.status === 'Pending Verification' ? 1 : 0;
-                return aIsPV - bIsPV;
-            });
+            // Separate newly raised active jobs (<= 4 hours) from older jobs and Pending Verification
+            const newJobs = filtered
+                .filter(j => isNewJobWithin4Hours(j) && j.status !== 'Pending Verification')
+                .sort((a, b) => new Date(b.createdIso || 0).getTime() - new Date(a.createdIso || 0).getTime());
+
+            const regularJobs = filtered
+                .filter(j => !(isNewJobWithin4Hours(j) && j.status !== 'Pending Verification'))
+                .sort((a, b) => {
+                    const aIsPV = a.status === 'Pending Verification' ? 1 : 0;
+                    const bIsPV = b.status === 'Pending Verification' ? 1 : 0;
+                    return aIsPV - bIsPV;
+                });
+
+            if (newBadge) newBadge.innerText = newJobs.length;
+            if (otherBadge) otherBadge.innerText = regularJobs.length;
 
             if (activeViewMode === 'kanban') {
-                renderKanbanBoard(filtered);
+                renderKanbanBoard(newJobs, regularJobs);
+            }
+
+            if (newTbody) {
+                if (newJobs.length === 0) {
+                    newTbody.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-slate-500 font-medium">
+                                <i class="fa-regular fa-clock text-lg mb-1 text-slate-600 block"></i>
+                                No new active work orders raised within the last 4 hours match the criteria.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    newTbody.innerHTML = newJobs.map(job => renderActiveJobRow(job, true)).join('');
+                }
             }
 
             if (!tbody) return;
 
-            if (filtered.length === 0) {
+            if (regularJobs.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="9" class="text-center py-8 text-slate-500 font-medium">
                             <i class="fa-solid fa-clipboard-check text-2xl mb-2 text-slate-600 block"></i>
-                            No active work orders match the criteria.
+                            No earlier (&gt; 4 hours) or pending verification work orders match the criteria.
                         </td>
                     </tr>
                 `;
                 return;
             }
 
-            tbody.innerHTML = filtered.map(job => {
-                const safeJobId = escapeJsStr(job.id);
-                const equip = equipmentList.find(e => e.id === job.equipmentId);
-                const zone = equip ? equip.zone : 'Factory Floor';
-                const liveMins = calculateLiveElapsedMins(job);
-                const elapsedFormatted = formatElapsed(liveMins);
-                const categoryBadge = getCategoryBadge(job.category || 'Breakdown');
-                const deptBadge = getDeptBadge(job.createdDept || 'Production');
-                
-                let prioBadge = 'bg-slate-800 text-slate-300 border-slate-700';
-                if (job.priority === 'Critical') prioBadge = 'bg-rose-950/80 text-rose-300 border-rose-800/80 pulse-red';
-                else if (job.priority === 'High') prioBadge = 'bg-amber-950/80 text-amber-300 border-amber-800/80';
-                else if (job.priority === 'Medium') prioBadge = 'bg-blue-950/80 text-blue-300 border-blue-800/80';
-
-                const jobTechs = getJobTechs(job);
-                const techBadgesHtml = jobTechs.map(t => `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${t === 'Unassigned' ? 'bg-slate-800 text-slate-400 border border-slate-700' : 'bg-blue-950/80 text-blue-300 border border-blue-800'}"><i class="fa-solid fa-user-gear text-[9px] mr-1"></i>${t}</span>`).join(' ');
-
-                let actionButtonHtml = '';
-                if (job.status === 'Pending Verification') {
-                    if (!currentSessionUser || currentSessionUser.role === 'PRODUCTION' || currentSessionUser.role === 'MANAGEMENT') {
-                        actionButtonHtml = `
-                            <div class="flex items-center space-x-1.5 justify-end">
-                                <button onclick="verifyJobCompletion('${safeJobId}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded text-[11px] transition shadow flex items-center" title="Accept & Close Ticket">
-                                    <i class="fa-solid fa-check-double mr-1"></i> Verify
-                                </button>
-                                <button onclick="rejectJobResolution('${safeJobId}')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded text-[11px] transition shadow flex items-center" title="Reject fix & restart timer">
-                                    <i class="fa-solid fa-rotate-left mr-1"></i> Reopen
-                                </button>
-                            </div>
-                        `;
-                    } else {
-                        actionButtonHtml = `<span class="text-[10px] text-amber-400 font-semibold bg-amber-950/60 border border-amber-800 px-2 py-0.5 rounded"><i class="fa-solid fa-clock mr-1"></i>Awaiting Verification</span>`;
-                    }
-                } else {
-                    actionButtonHtml = `
-                        <button onclick="openCompleteModal('${safeJobId}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded text-[11px] transition shadow">
-                            <i class="fa-solid fa-check mr-1"></i> Resolve
-                        </button>
-                    `;
-                }
-
-                const isStopped = job.status === 'Pending Verification';
-                const timerHtml = isStopped ? `
-                    <span class="inline-flex items-center space-x-1 font-mono text-purple-300 bg-purple-950/60 border border-purple-800/80 px-2 py-0.5 rounded text-[11px]" title="Timer stopped pending Production verification">
-                        <i class="fa-solid fa-pause text-[10px] text-purple-400"></i>
-                        <span>${elapsedFormatted}</span>
-                    </span>
-                ` : `
-                    <span class="inline-flex items-center space-x-1.5 font-mono text-amber-400 bg-amber-950/40 border border-amber-800/40 px-2 py-0.5 rounded text-[11px]">
-                        <i class="fa-solid fa-stopwatch text-[10px]"></i>
-                        <span>${elapsedFormatted}</span>
-                    </span>
-                `;
-
-                return `
-                    <tr class="hover:bg-slate-800/30 transition">
-                        <td class="py-3 px-4">
-                            <div class="font-bold text-white font-mono text-xs text-blue-400">${job.id}</div>
-                            <div class="text-slate-200 font-semibold mt-0.5">${job.equipmentName} <span class="text-slate-500 font-mono text-[11px]">(${job.equipmentId})</span></div>
-                            <div class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${zone}</div>
-                        </td>
-                        <td class="py-3 px-4">${deptBadge}</td>
-                        <td class="py-3 px-4">${categoryBadge}</td>
-                        <td class="py-3 px-4 max-w-xs text-slate-300 truncate" title="${job.description}">${job.description}</td>
-                        <td class="py-3 px-4">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${prioBadge}">
-                                ${job.priority}
-                            </span>
-                        </td>
-                        <td class="py-3 px-4">
-                            ${(currentSessionUser && currentSessionUser.role !== 'PRODUCTION') ? `
-                                <select onchange="updateActiveJobStatus('${safeJobId}', this.value)" class="bg-factory-900 border border-slate-700 rounded px-2 py-1 text-[11px] font-bold ${job.status === 'Pending Verification' ? 'text-amber-300 border-amber-800' : job.status === 'In Progress' ? 'text-blue-300 border-blue-800' : job.status === 'Pending Parts' ? 'text-purple-300 border-purple-800' : 'text-slate-200'} focus:outline-none focus:border-blue-500">
-                                    <option value="Assigned" ${job.status === 'Assigned' || job.status === 'Unassigned' ? 'selected' : ''}>Assigned</option>
-                                    <option value="In Progress" ${job.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                                    <option value="Pending Parts" ${job.status === 'Pending Parts' ? 'selected' : ''}>Pending Parts</option>
-                                    <option value="Pending Verification" ${job.status === 'Pending Verification' ? 'selected' : ''}>Pending Verification</option>
-                                </select>
-                            ` : `
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${job.status === 'Pending Verification' ? 'bg-amber-950 text-amber-300 border border-amber-800' : 'bg-slate-800 text-slate-200'}">
-                                    ${job.status}
-                                </span>
-                            `}
-                        </td>
-                        <td class="py-3 px-4">
-                            <div class="flex items-center space-x-1.5">
-                                <div class="flex flex-wrap gap-1 max-w-[200px]">${techBadgesHtml}</div>
-                                ${(!currentSessionUser || currentSessionUser.role !== 'PRODUCTION') ? `
-                                    <button onclick="openEditJobTechsModal('${safeJobId}')" class="p-1 text-slate-400 hover:text-blue-400 transition" title="Assign / Edit Technicians">
-                                        <i class="fa-solid fa-user-pen text-xs"></i>
-                                    </button>
-                                ` : ''}
-                            </div>
-                        </td>
-                        <td class="py-3 px-4">
-                            ${timerHtml}
-                        </td>
-                        <td class="py-3 px-4 text-right">
-                            <div class="flex items-center justify-end space-x-1.5">
-                                ${actionButtonHtml}
-                                <button onclick="deleteActiveJob('${safeJobId}')" class="p-1 text-slate-400 hover:text-rose-400 transition" title="Cancel Ticket">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = regularJobs.map(job => renderActiveJobRow(job, false)).join('');
         }
 
-        function renderKanbanBoard(jobs) {
+        function renderKanbanBoard(newJobs, regularJobs) {
+            const colNew4h = document.getElementById('kanban-col-new-4h');
             const colAssigned = document.getElementById('kanban-col-assigned');
             const colInProgress = document.getElementById('kanban-col-in-progress');
             const colPending = document.getElementById('kanban-col-pending');
@@ -2590,22 +2671,24 @@
             
             if (!colAssigned || !colInProgress || !colPending || !colPendingVerify) return;
 
-            const assigned = jobs.filter(j => j.status === 'Assigned' || j.status === 'Unassigned');
-            const inProgress = jobs.filter(j => j.status === 'In Progress');
-            const pending = jobs.filter(j => j.status === 'Pending Parts');
-            const pendingVerify = jobs.filter(j => j.status === 'Pending Verification');
+            const assigned = regularJobs.filter(j => j.status === 'Assigned' || j.status === 'Unassigned');
+            const inProgress = regularJobs.filter(j => j.status === 'In Progress');
+            const pending = regularJobs.filter(j => j.status === 'Pending Parts');
+            const pendingVerify = regularJobs.filter(j => j.status === 'Pending Verification');
 
+            const new4hBadge = document.getElementById('kanban-count-new-4h');
+            if (new4hBadge) new4hBadge.innerText = newJobs.length;
             document.getElementById('kanban-count-assigned').innerText = assigned.length;
             document.getElementById('kanban-count-in-progress').innerText = inProgress.length;
             document.getElementById('kanban-count-pending').innerText = pending.length;
             document.getElementById('kanban-count-pending-verify').innerText = pendingVerify.length;
 
-            const renderCard = (j) => {
+            const renderCard = (j, isNewHighlight = false) => {
                 const safeJobId = escapeJsStr(j.id);
-                const equip = equipmentList.find(e => e.id === j.equipmentId);
-                const zone = equip ? equip.zone : 'Factory Floor';
+                const zone = getJobSection(j);
                 const liveMins = calculateLiveElapsedMins(j);
                 const elapsedFormatted = formatElapsed(liveMins);
+                const timeAgoStr = formatTimeAgo(getJobAgeMs(j));
                 let prioBadge = 'bg-slate-800 text-slate-300 border-slate-700';
                 if (j.priority === 'Critical') prioBadge = 'bg-rose-950/80 text-rose-300 border-rose-800/80 pulse-red';
                 else if (j.priority === 'High') prioBadge = 'bg-amber-950/80 text-amber-300 border-amber-800/80';
@@ -2636,10 +2719,14 @@
                     : `<span class="font-mono text-amber-400 font-semibold text-[10px]"><i class="fa-solid fa-stopwatch mr-1"></i>${elapsedFormatted}</span>`;
 
                 return `
-                    <div class="bg-factory-900/90 p-3 rounded-xl border border-slate-800 space-y-2 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-blue-400">${j.id}</span>
+                    <div class="bg-factory-900/90 p-3 rounded-xl border ${isNewHighlight ? 'border-cyan-500/40' : 'border-slate-800'} space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between gap-1">
+                            <div class="flex items-center space-x-1.5">
+                                <span class="font-mono text-xs font-bold ${isNewHighlight ? 'text-cyan-400' : 'text-blue-400'}">${j.id}</span>
+                                ${isNewHighlight ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">${timeAgoStr}</span>` : ''}
+                            </div>
                             <div class="flex items-center space-x-1">
+                                ${isNewHighlight ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">${j.status}</span>` : ''}
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${prioBadge}">${j.priority}</span>
                             </div>
                         </div>
@@ -2665,10 +2752,15 @@
                 `;
             };
 
-            colAssigned.innerHTML = assigned.length ? assigned.map(renderCard).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
-            colInProgress.innerHTML = inProgress.length ? inProgress.map(renderCard).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
-            colPending.innerHTML = pending.length ? pending.map(renderCard).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
-            colPendingVerify.innerHTML = pendingVerify.length ? pendingVerify.map(renderCard).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
+            if (colNew4h) {
+                colNew4h.innerHTML = newJobs.length
+                    ? newJobs.map(j => renderCard(j, true)).join('')
+                    : '<div class="col-span-full text-xs text-slate-500 text-center py-4">No new jobs raised within the last 4 hours</div>';
+            }
+            colAssigned.innerHTML = assigned.length ? assigned.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
+            colInProgress.innerHTML = inProgress.length ? inProgress.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
+            colPending.innerHTML = pending.length ? pending.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
+            colPendingVerify.innerHTML = pendingVerify.length ? pendingVerify.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
         }
 
         /* ================= COMPLETED HISTORY & RENDER ================= */
@@ -2901,7 +2993,7 @@
                 });
 
                 const sortedTechs = Object.keys(techMap).sort((a, b) => techMap[b].count - techMap[a].count);
-                techTbody.innerHTML = sortedTechs.map(t => {
+                techTbody.innerHTML = sortedTechs.length > 0 ? sortedTechs.map(t => {
                     const stats = techMap[t];
                     const mttr = stats.count > 0 ? Math.round(stats.downtime / stats.count) : 0;
                     return `
@@ -2913,7 +3005,7 @@
                             <td class="py-2.5 px-3 text-right font-mono text-emerald-400">${mttr}m</td>
                         </tr>
                     `;
-                }).join('');
+                }).join('') : `<tr><td colspan="5" class="text-center py-4 text-slate-500">No technician activity recorded yet.</td></tr>`;
             }
 
             if (machineTbody) {
@@ -3044,6 +3136,18 @@
         }
 
         /* ================= WEEKEND OT & PM SCHEDULES ================= */
+        function resetWeekendOtFilters() {
+            const search = document.getElementById('search-weekend-ot');
+            const date = document.getElementById('filter-weekend-ot-date');
+            const status = document.getElementById('filter-weekend-ot-status');
+            const tech = document.getElementById('filter-weekend-ot-tech');
+            if (search) search.value = '';
+            if (date) date.value = '';
+            if (status) status.value = 'ALL';
+            if (tech) tech.value = 'ALL';
+            renderWeekendOtJobs();
+        }
+
         function renderWeekendOtJobs() {
             const tbody = document.getElementById('weekend-ot-tbody');
             const searchVal = (document.getElementById('search-weekend-ot')?.value || '').toLowerCase();
@@ -3109,6 +3213,16 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        function resetPMFilters() {
+            const search = document.getElementById('search-pm');
+            const freq = document.getElementById('filter-pm-freq');
+            const status = document.getElementById('filter-pm-status');
+            if (search) search.value = '';
+            if (freq) freq.value = 'ALL';
+            if (status) status.value = 'ALL';
+            renderPMSchedules();
         }
 
         function renderPMSchedules() {
@@ -3460,9 +3574,9 @@
             const currentTechs = getJobTechs(job);
 
             if (container) {
-                container.innerHTML = technicianList
-                    .filter(t => t !== 'Unassigned')
-                    .map(t => {
+                const assignableTechs = technicianList.filter(t => t !== 'Unassigned');
+                container.innerHTML = assignableTechs.length > 0
+                    ? assignableTechs.map(t => {
                         const checked = currentTechs.includes(t) ? 'checked' : '';
                         return `
                             <label class="flex items-center space-x-2 text-slate-300 hover:text-white cursor-pointer p-1 rounded hover:bg-slate-800/60">
@@ -3470,7 +3584,8 @@
                                 <span class="truncate">${t}</span>
                             </label>
                         `;
-                    }).join('');
+                    }).join('')
+                    : `<div class="col-span-full text-slate-500 text-center py-2">No technicians added yet. Add via Roster &amp; Machines.</div>`;
             }
 
             toggleEditJobTechsModal();
@@ -3692,6 +3807,8 @@
             activeJobs.unshift(newJob);
             recalculateMachineStatuses();
             saveToCloudAndLocal();
+            document.getElementById('form-new-job')?.reset();
+            filterNewJobEquipment();
             toggleNewJobModal();
             refreshUI();
             showToast(`Created Work Order ${newJob.id} for ${equipName}`, 'success');
@@ -3719,6 +3836,8 @@
 
             pmSchedules.unshift(newPm);
             saveToCloudAndLocal();
+            document.getElementById('form-new-pm')?.reset();
+            filterPmEquipment('');
             toggleNewPMModal();
             refreshUI();
             showToast(`Scheduled PM task ${newPm.id}`, 'success');
@@ -3755,6 +3874,9 @@
 
             weekendOtJobs.unshift(newOt);
             saveToCloudAndLocal();
+            document.getElementById('form-new-weekend-ot')?.reset();
+            filterWeekendOtEquipment('');
+            updateWeekendOtEstimatedHours('Saturday');
             toggleNewWeekendOtModal();
             refreshUI();
             showToast(`Friday OT Plan ${newOt.id} created for ${dateVal}`, 'success');
@@ -3893,7 +4015,7 @@
         }
 
         function exportActiveCSV() {
-            const headers = ['Ticket ID', 'Machine Name', 'Machine ID', 'Section / Zone', 'Created Dept', 'Category', 'Task Description', 'Priority', 'Status', 'Assigned Technicians', 'Live Duration (Mins)'];
+            const headers = ['Ticket ID', 'Machine Name', 'Machine ID', 'Section / Zone', 'Created Dept', 'Category', 'Task Description', 'Priority', 'Status', 'Assigned Technicians', 'Live Duration (Mins)', 'Window (<4h)'];
             const rows = activeJobs.map(j => [
                 `"${j.id}"`,
                 `"${j.equipmentName}"`,
@@ -3905,7 +4027,8 @@
                 `"${j.priority}"`,
                 `"${j.status}"`,
                 `"${getJobTechs(j).join(', ')}"`,
-                calculateLiveElapsedMins(j)
+                calculateLiveElapsedMins(j),
+                `"${isNewJobWithin4Hours(j) && j.status !== 'Pending Verification' ? 'New (<4h)' : 'Standard (>4h)'}"`
             ]);
             const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
             downloadCSV(csv, `Active_Work_Orders_${new Date().toISOString().slice(0,10)}.csv`);
@@ -4131,7 +4254,8 @@
             }
 
             if (tBody) {
-                tBody.innerHTML = technicianList.filter(t => t !== 'Unassigned').map((t, idx) => `
+                const assignableTechs = technicianList.filter(t => t !== 'Unassigned');
+                tBody.innerHTML = assignableTechs.length > 0 ? assignableTechs.map((t, idx) => `
                     <tr class="hover:bg-slate-800/30 transition">
                         <td class="py-2 px-3 text-slate-500 font-mono">${idx + 1}</td>
                         <td class="py-2 px-3 text-slate-200 font-semibold">${t}</td>
@@ -4139,7 +4263,7 @@
                             <button onclick="deleteTechnician('${escapeJsStr(t)}')" class="p-1 text-slate-400 hover:text-rose-400"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>
-                `).join('');
+                `).join('') : `<tr><td colspan="3" class="text-center py-4 text-slate-500">No technicians added yet. Use the form above to add technicians.</td></tr>`;
             }
         }
 
@@ -4280,6 +4404,12 @@
         }
 
         function openNewJobForEquip(equipId) {
+            const sectionSelect = document.getElementById('new-job-section');
+            const searchInput = document.getElementById('new-job-equipment-search');
+            if (sectionSelect) sectionSelect.value = 'ALL';
+            if (searchInput) searchInput.value = '';
+            filterNewJobEquipment();
+
             toggleNewJobModal();
             const equipSelect = document.getElementById('new-job-equipment');
             if (equipSelect) equipSelect.value = equipId;
@@ -4310,118 +4440,75 @@
         }
 
         function confirmClearAllData() {
-            const pwdVal = document.getElementById('clear-data-password')?.value.trim();
-            if (pwdVal === ADMIN_CLEAR_PASSWORD) {
-                activeJobs = [];
-                completedJobs = [];
-                pmSchedules = [];
-                weekendOtJobs = [];
-                deleteLog = [];
+            const pwdInput = document.getElementById('clear-data-password');
+            const errEl = document.getElementById('clear-password-error');
+            const entered = pwdInput ? pwdInput.value.trim() : '';
 
-                saveToCloudAndLocal();
-                refreshUI();
-                closeClearDataConfirmationModal();
-                showToast('All operational dashboard data cleared successfully.', 'warning');
-            } else {
-                document.getElementById('clear-password-error')?.classList.remove('hidden');
+            if (entered !== ADMIN_CLEAR_PASSWORD) {
+                if (errEl) errEl.classList.remove('hidden');
+                if (pwdInput) pwdInput.focus();
+                return;
             }
+
+            if (errEl) errEl.classList.add('hidden');
+            activeJobs = [];
+            completedJobs = [];
+            pmSchedules = [];
+            weekendOtJobs = [];
+            deleteLog = [];
+
+            recalculateMachineStatuses();
+            saveToCloudAndLocal();
+            closeClearDataConfirmationModal();
+            refreshUI();
+            showToast('All work orders, history logs, PMs, and OT schedules have been cleared.', 'success');
         }
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
+        // One-time strip of legacy initial seed records from cached local or cloud payloads
+        function stripInitialSeedData(data) {
+            if (!data || data.seedCleared === true) return data;
 
-            const toast = document.createElement('div');
-            let bgClass = 'bg-slate-800 text-slate-200 border-slate-700';
-            let iconClass = 'fa-solid fa-circle-info text-blue-400';
+            const isSeedDeleteEntry = (entry) => {
+                const pid = entry && entry.payload ? entry.payload.id : null;
+                return pid && (
+                    INITIAL_SEED_JOB_IDS.has(pid) ||
+                    INITIAL_SEED_PM_IDS.has(pid) ||
+                    INITIAL_SEED_OT_IDS.has(pid) ||
+                    INITIAL_SEED_EQUIP_IDS.has(pid)
+                );
+            };
 
-            if (type === 'success') { bgClass = 'bg-emerald-950/90 text-emerald-200 border-emerald-800'; iconClass = 'fa-solid fa-circle-check text-emerald-400'; }
-            else if (type === 'warning') { bgClass = 'bg-amber-950/90 text-amber-200 border-amber-800'; iconClass = 'fa-solid fa-triangle-exclamation text-amber-400'; }
-            else if (type === 'danger') { bgClass = 'bg-rose-950/90 text-rose-200 border-rose-800'; iconClass = 'fa-solid fa-circle-xmark text-rose-400'; }
-
-            toast.className = `p-3 rounded-xl border shadow-xl text-xs flex items-center space-x-2.5 pointer-events-auto transition-all transform duration-300 translate-y-2 opacity-0 ${bgClass}`;
-            toast.innerHTML = `<i class="${iconClass} text-sm"></i><span class="font-medium">${message}</span>`;
-
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            }, 10);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        // Smart merge array of objects by unique 'id' key
-        function mergeById(localArr, cloudArr) {
-            if (!Array.isArray(cloudArr)) return Array.isArray(localArr) ? localArr : [];
-            if (!Array.isArray(localArr) || localArr.length === 0) return cloudArr;
-
-            const map = new Map();
-            localArr.forEach(item => {
-                if (item && item.id) map.set(item.id, item);
-            });
-            cloudArr.forEach(item => {
-                if (item && item.id) {
-                    const existing = map.get(item.id);
-                    if (!existing) {
-                        map.set(item.id, item);
-                    } else {
-                        const localTime = existing.updatedAt || existing.resolvedIso || existing.createdIso || '';
-                        const cloudTime = item.updatedAt || item.resolvedIso || item.createdIso || '';
-                        if (!localTime || !cloudTime || cloudTime >= localTime) {
-                            map.set(item.id, item);
-                        }
-                    }
-                }
-            });
-            return Array.from(map.values());
-        }
-
-        // Smart merge active jobs excluding completed or deleted items
-        function mergeActiveJobs(localArr, cloudArr, completedArr, deleteLogArr) {
-            if (!Array.isArray(cloudArr)) return Array.isArray(localArr) ? localArr : [];
-            const completedIds = new Set((completedArr || []).map(j => j.id));
-            const deletedIds = new Set((deleteLogArr || []).map(d => d.payload && d.payload.id ? d.payload.id : d.id));
-
-            const map = new Map();
-            (localArr || []).forEach(item => {
-                if (item && item.id && !completedIds.has(item.id) && !deletedIds.has(item.id)) {
-                    map.set(item.id, item);
-                }
-            });
-
-            cloudArr.forEach(item => {
-                if (item && item.id && !completedIds.has(item.id) && !deletedIds.has(item.id)) {
-                    const existing = map.get(item.id);
-                    if (!existing) {
-                        map.set(item.id, item);
-                    } else {
-                        const localTime = existing.updatedAt || existing.resolvedIso || existing.createdIso || '';
-                        const cloudTime = item.updatedAt || item.resolvedIso || item.createdIso || '';
-                        if (!localTime || !cloudTime || cloudTime >= localTime) {
-                            map.set(item.id, item);
-                        }
-                    }
-                }
-            });
-
-            return Array.from(map.values());
-        }
-
-        // Smart merge for primitive string array (e.g. technicianList)
-        function mergePrimitiveArray(localArr, cloudArr) {
-            if (!Array.isArray(cloudArr)) return Array.isArray(localArr) ? localArr : [];
-            if (!Array.isArray(localArr) || localArr.length === 0) return cloudArr;
-            const set = new Set([...cloudArr, ...localArr]);
-            return Array.from(set);
+            return {
+                ...data,
+                seedCleared: true,
+                equipmentList: Array.isArray(data.equipmentList)
+                    ? data.equipmentList.filter(e => e && !INITIAL_SEED_EQUIP_IDS.has(e.id))
+                    : data.equipmentList,
+                technicianList: Array.isArray(data.technicianList)
+                    ? data.technicianList.filter(t => !INITIAL_SEED_TECH_NAMES.has(t))
+                    : data.technicianList,
+                activeJobs: Array.isArray(data.activeJobs)
+                    ? data.activeJobs.filter(j => j && !INITIAL_SEED_JOB_IDS.has(j.id))
+                    : data.activeJobs,
+                completedJobs: Array.isArray(data.completedJobs)
+                    ? data.completedJobs.filter(j => j && !INITIAL_SEED_JOB_IDS.has(j.id))
+                    : data.completedJobs,
+                pmSchedules: Array.isArray(data.pmSchedules)
+                    ? data.pmSchedules.filter(p => p && !INITIAL_SEED_PM_IDS.has(p.id))
+                    : data.pmSchedules,
+                weekendOtJobs: Array.isArray(data.weekendOtJobs)
+                    ? data.weekendOtJobs.filter(o => o && !INITIAL_SEED_OT_IDS.has(o.id))
+                    : data.weekendOtJobs,
+                deleteLog: Array.isArray(data.deleteLog)
+                    ? data.deleteLog.filter(d => !isSeedDeleteEntry(d))
+                    : data.deleteLog
+            };
         }
 
         function saveToLocalOnly() {
             const payload = {
                 updatedAt: new Date().toISOString(),
+                seedCleared: true,
                 equipmentList,
                 technicianList,
                 activeJobs,
@@ -4440,6 +4527,7 @@
             saveToLocalOnly();
             const payload = {
                 updatedAt: new Date().toISOString(),
+                seedCleared: true,
                 equipmentList,
                 technicianList,
                 activeJobs,
@@ -4475,50 +4563,124 @@
             if (raw) {
                 try {
                     const parsed = JSON.parse(raw);
-                    applySyncedData(parsed, false);
+                    const needsSeedCleanup = parsed && parsed.seedCleared !== true;
+                    const cleanParsed = needsSeedCleanup ? stripInitialSeedData(parsed) : parsed;
+                    applySyncedData(cleanParsed, false);
+                    if (!equipmentList.some(e => e.id === 'EQ-000')) {
+                        equipmentList.unshift({ ...defaultEquipmentList[0] });
+                    }
+                    if (!technicianList.includes('Unassigned')) {
+                        technicianList.push('Unassigned');
+                    }
+                    if (needsSeedCleanup) {
+                        saveToLocalOnly();
+                    }
+                    return;
                 } catch (e) {}
-            } else {
-                equipmentList = [...defaultEquipmentList];
-                technicianList = [...defaultTechnicianList];
-                activeJobs = [...defaultActiveJobs];
-                completedJobs = [...defaultCompletedJobs];
-                pmSchedules = [...defaultPmSchedules];
-                weekendOtJobs = [...defaultWeekendOtJobs];
-                deleteLog = [];
-                saveToLocalOnly();
             }
+
+            equipmentList = defaultEquipmentList.map(e => ({ ...e }));
+            technicianList = [...defaultTechnicianList];
+            activeJobs = [...defaultActiveJobs];
+            completedJobs = [...defaultCompletedJobs];
+            pmSchedules = [...defaultPmSchedules];
+            weekendOtJobs = [...defaultWeekendOtJobs];
+            deleteLog = [];
+            saveToLocalOnly();
+        }
+
+        // Smart ID-based merging helpers for multi-device synchronization
+        function mergeById(localArr = [], remoteArr = []) {
+            const map = new Map();
+            (Array.isArray(localArr) ? localArr : []).forEach(item => {
+                if (item && item.id !== undefined) {
+                    map.set(item.id, item);
+                }
+            });
+            (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
+                if (item && item.id !== undefined) {
+                    const existing = map.get(item.id);
+                    map.set(item.id, existing ? { ...existing, ...item } : item);
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function mergeActiveJobs(localActive = [], remoteActive = [], mergedCompleted = [], mergedDeleteLog = []) {
+            const completedIds = new Set(
+                (Array.isArray(mergedCompleted) ? mergedCompleted : [])
+                    .filter(j => j && j.id)
+                    .map(j => j.id)
+            );
+            const deletedActiveIds = new Set(
+                (Array.isArray(mergedDeleteLog) ? mergedDeleteLog : [])
+                    .filter(d => d && d.type === 'ActiveJob' && d.payload && d.payload.id)
+                    .map(d => d.payload.id)
+            );
+
+            return mergeById(localActive, remoteActive).filter(
+                j => j && j.id && !completedIds.has(j.id) && !deletedActiveIds.has(j.id)
+            );
+        }
+
+        function mergePrimitiveArray(localArr = [], remoteArr = []) {
+            const seen = new Set();
+            const result = [];
+            [...(Array.isArray(localArr) ? localArr : []), ...(Array.isArray(remoteArr) ? remoteArr : [])].forEach(val => {
+                if (typeof val === 'string' && val.trim() && !seen.has(val)) {
+                    seen.add(val);
+                    result.push(val);
+                }
+            });
+            return result;
         }
 
         function applySyncedData(data, broadcast = false) {
             if (!data) return;
 
+            const needsCloudSeedCleanup = data.seedCleared !== true;
+            const cleanData = needsCloudSeedCleanup ? stripInitialSeedData(data) : data;
+
             // Step 1: Merge deleteLog first so deleted item IDs are registered
-            if (data.deleteLog && Array.isArray(data.deleteLog)) {
-                deleteLog = mergeById(deleteLog, data.deleteLog);
-            }
-            // Step 2: Merge completedJobs so finished work order IDs are registered
-            if (data.completedJobs && Array.isArray(data.completedJobs)) {
-                completedJobs = mergeById(completedJobs, data.completedJobs);
-            }
-            // Step 3: Merge activeJobs using cross-state deduplication
-            if (data.activeJobs && Array.isArray(data.activeJobs)) {
-                activeJobs = mergeActiveJobs(activeJobs, data.activeJobs, completedJobs, deleteLog);
-            }
-            // Step 4: Merge remaining datasets safely
-            if (data.pmSchedules && Array.isArray(data.pmSchedules)) {
-                pmSchedules = mergeById(pmSchedules, data.pmSchedules);
-            }
-            if (data.weekendOtJobs && Array.isArray(data.weekendOtJobs)) {
-                weekendOtJobs = mergeById(weekendOtJobs, data.weekendOtJobs);
-            }
-            if (data.equipmentList && Array.isArray(data.equipmentList)) {
-                equipmentList = mergeById(equipmentList, data.equipmentList);
-            }
-            if (data.technicianList && Array.isArray(data.technicianList)) {
-                technicianList = mergePrimitiveArray(technicianList, data.technicianList);
+            if (cleanData.deleteLog && Array.isArray(cleanData.deleteLog)) {
+                deleteLog = mergeById(deleteLog, cleanData.deleteLog);
             }
 
-            if (data.updatedAt) lastAppliedUpdatedAt = data.updatedAt;
+            const deletedCompletedIds = new Set(deleteLog.filter(d => d && d.type === 'CompletedJob' && d.payload && d.payload.id).map(d => d.payload.id));
+            const deletedPmIds = new Set(deleteLog.filter(d => d && d.type === 'PMSchedule' && d.payload && d.payload.id).map(d => d.payload.id));
+            const deletedOtIds = new Set(deleteLog.filter(d => d && d.type === 'WeekendOT' && d.payload && d.payload.id).map(d => d.payload.id));
+            const deletedMachineIds = new Set(deleteLog.filter(d => d && d.type === 'Machine' && d.payload && d.payload.id).map(d => d.payload.id));
+
+            // Step 2: Merge completedJobs so finished work order IDs are registered
+            if (cleanData.completedJobs && Array.isArray(cleanData.completedJobs)) {
+                completedJobs = mergeById(completedJobs, cleanData.completedJobs).filter(j => !deletedCompletedIds.has(j.id));
+            }
+            // Step 3: Merge activeJobs using cross-state deduplication
+            if (cleanData.activeJobs && Array.isArray(cleanData.activeJobs)) {
+                activeJobs = mergeActiveJobs(activeJobs, cleanData.activeJobs, completedJobs, deleteLog);
+            }
+            // Step 4: Merge remaining datasets safely
+            if (cleanData.pmSchedules && Array.isArray(cleanData.pmSchedules)) {
+                pmSchedules = mergeById(pmSchedules, cleanData.pmSchedules).filter(p => !deletedPmIds.has(p.id));
+            }
+            if (cleanData.weekendOtJobs && Array.isArray(cleanData.weekendOtJobs)) {
+                weekendOtJobs = mergeById(weekendOtJobs, cleanData.weekendOtJobs).filter(o => !deletedOtIds.has(o.id));
+            }
+            if (cleanData.equipmentList && Array.isArray(cleanData.equipmentList)) {
+                equipmentList = mergeById(equipmentList, cleanData.equipmentList).filter(e => !deletedMachineIds.has(e.id));
+            }
+            if (cleanData.technicianList && Array.isArray(cleanData.technicianList)) {
+                technicianList = mergePrimitiveArray(technicianList, cleanData.technicianList);
+            }
+
+            if (!equipmentList.some(e => e.id === 'EQ-000')) {
+                equipmentList.unshift({ ...defaultEquipmentList[0] });
+            }
+            if (!technicianList.includes('Unassigned')) {
+                technicianList.push('Unassigned');
+            }
+
+            if (cleanData.updatedAt) lastAppliedUpdatedAt = cleanData.updatedAt;
 
             populateTechnicianDropdowns();
             populateSectionDropdowns();
@@ -4527,7 +4689,11 @@
             filterWeekendOtEquipment('');
             refreshUI();
 
-            if (broadcast) saveToLocalOnly();
+            if (needsCloudSeedCleanup) {
+                saveToCloudAndLocal();
+            } else if (broadcast) {
+                saveToLocalOnly();
+            }
         }
 
         function initCloudSync() {
@@ -4659,6 +4825,7 @@
             // Active jobs live duration & background refresh (10s interval)
             setInterval(() => {
                 if (activeJobs && activeJobs.length > 0) {
+                    updateKPICards();
                     renderActiveJobs();
                 }
             }, 10000);
