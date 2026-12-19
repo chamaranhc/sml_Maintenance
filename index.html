@@ -271,7 +271,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
 
         <!-- OVERALL TOP KPI SUMMARY BAR -->
-        <section class="grid grid-cols-2 md:grid-cols-5 gap-3 lg:gap-4">
+        <section class="grid grid-cols-2 md:grid-cols-6 gap-3 lg:gap-4">
             <!-- Active Jobs Card -->
             <div class="glass-card p-4 rounded-xl border-l-4 border-l-blue-500 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between">
@@ -286,7 +286,24 @@
                         <i class="fa-solid fa-triangle-exclamation mr-1"></i> <span id="kpi-critical-count">0</span> Critical
                     </span>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1">Real-time open tickets (<span id="kpi-new-4h-count" class="text-cyan-400 font-semibold">0</span> new &lt;4h)</p>
+                <p class="text-[10px] text-slate-400 mt-1">Real-time open tickets (<span id="kpi-new-4h-count" class="text-cyan-400 font-semibold">0</span> new &lt;12h)</p>
+            </div>
+
+            <!-- Pending Verification Card -->
+            <div class="glass-card p-4 rounded-xl border-l-4 border-l-purple-500 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Pending Verify</span>
+                    <div class="p-2 bg-purple-500/10 text-purple-400 rounded-lg">
+                        <i class="fa-solid fa-clipboard-question text-xs"></i>
+                    </div>
+                </div>
+                <div class="mt-2 flex items-baseline justify-between">
+                    <div id="kpi-pending-verify-count" class="text-2xl lg:text-3xl font-bold text-white">0</div>
+                    <span class="text-xs text-purple-400 font-medium flex items-center">
+                        <i class="fa-solid fa-clock mr-1"></i> Awaiting
+                    </span>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1">Ready for Production check</p>
             </div>
 
             <!-- Weekend OT Scheduled -->
@@ -463,15 +480,15 @@
 
             <!-- Active Jobs Table View -->
             <div id="active-table-wrapper" class="space-y-4">
-                <!-- Separate Section: New Work Orders (Raised Within 4 Hours) -->
+                <!-- Separate Section: New Work Orders (Raised Within 12 Hours) -->
                 <div class="glass-card rounded-xl overflow-hidden border border-cyan-500/40 border-l-4 border-l-cyan-500 shadow-lg shadow-cyan-950/20">
                     <div class="bg-cyan-950/30 border-b border-cyan-500/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 4 Hours)</h3>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 12 Hours)</h3>
                             <span id="new-jobs-4h-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">0</span>
                         </div>
-                        <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock text-cyan-400 mr-1"></i>Automatically moves to ongoing queue after 4 hours</span>
+                        <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock text-cyan-400 mr-1"></i>Automatically moves to ongoing queue after 12 hours</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -493,13 +510,14 @@
                     </div>
                 </div>
 
-                <!-- Standard Section: Ongoing Active Orders (> 4 Hours) & Pending Verification -->
+                <!-- Standard Section: Ongoing Active Orders (> 12 Hours) & Pending Verification -->
                 <div class="glass-card rounded-xl overflow-hidden border border-slate-800">
                     <div class="bg-slate-900/60 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center space-x-2.5">
                             <i class="fa-solid fa-list-check text-blue-400 text-xs"></i>
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Ongoing Jobs (&gt; 4 Hours) &amp; Pending Verification</h3>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Ongoing Jobs (&gt; 12 Hours) &amp; Pending Verification</h3>
                             <span id="other-jobs-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">0</span>
+                            <span id="pending-verify-jobs-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">0 Pending Verification</span>
                         </div>
                         <span class="text-[11px] text-slate-400">Active orders on top • Pending Verification at bottom</span>
                     </div>
@@ -526,19 +544,19 @@
 
             <!-- Active Jobs Kanban Board View -->
             <div id="active-kanban-wrapper" class="hidden space-y-4">
-                <!-- Separate New Jobs Strip (< 4 Hours) -->
+                <!-- Separate New Jobs Strip (< 12 Hours) -->
                 <div class="glass-card rounded-xl p-3 border border-cyan-500/40 border-l-4 border-l-cyan-500">
                     <div class="flex items-center justify-between mb-3 px-1">
                         <div class="flex items-center space-x-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                            <h3 class="font-bold text-xs uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 4 Hours)</h3>
+                            <h3 class="font-bold text-xs uppercase tracking-wider text-cyan-300">New Jobs (Raised Within 12 Hours)</h3>
                         </div>
                         <span id="kanban-count-new-4h" class="px-2 py-0.5 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-800 rounded-full font-bold">0</span>
                     </div>
                     <div id="kanban-col-new-4h" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 min-h-[70px]"></div>
                 </div>
 
-                <!-- Standard Status Columns (> 4 Hours & Pending Verification) -->
+                <!-- Standard Status Columns (> 12 Hours & Pending Verification) -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div class="glass-card rounded-xl p-3 border border-slate-800">
                         <div class="flex items-center justify-between mb-3 px-1">
@@ -2289,6 +2307,7 @@
         function updateKPICards() {
             const activeEl = document.getElementById('kpi-active-count');
             const tabActiveEl = document.getElementById('tab-active-badge');
+            const pendingVerifyEl = document.getElementById('kpi-pending-verify-count');
             const completedEl = document.getElementById('kpi-completed-count');
             const tabCompletedEl = document.getElementById('tab-completed-badge');
             const criticalEl = document.getElementById('kpi-critical-count');
@@ -2305,6 +2324,8 @@
 
             if (activeEl) activeEl.innerText = activeJobs.length;
             if (tabActiveEl) tabActiveEl.innerText = activeJobs.length;
+            const pendingVerifyCount = activeJobs.filter(j => j.status === 'Pending Verification').length;
+            if (pendingVerifyEl) pendingVerifyEl.innerText = pendingVerifyCount;
             if (completedEl) completedEl.innerText = completedJobs.length;
             if (tabCompletedEl) tabCompletedEl.innerText = completedJobs.length;
 
@@ -2447,8 +2468,8 @@
 
         function isNewJobWithin4Hours(job) {
             if (!job) return false;
-            const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
-            return getJobAgeMs(job) <= FOUR_HOURS_MS;
+            const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+            return getJobAgeMs(job) <= TWELVE_HOURS_MS;
         }
 
         function formatTimeAgo(ageMs) {
@@ -2584,6 +2605,7 @@
             const tbody = document.getElementById('active-jobs-tbody');
             const newBadge = document.getElementById('new-jobs-4h-badge');
             const otherBadge = document.getElementById('other-jobs-badge');
+            const pendingVerifyBadge = document.getElementById('pending-verify-jobs-badge');
 
             const searchVal = (document.getElementById('search-active')?.value || '').toLowerCase();
             const zoneVal = document.getElementById('filter-active-zone')?.value || 'ALL';
@@ -2610,7 +2632,7 @@
                 return matchSearch && matchZone && matchPrio && matchStatus && matchDept && matchCat && matchTech;
             });
 
-            // Separate newly raised active jobs (<= 4 hours) from older jobs and Pending Verification
+            // Separate newly raised active jobs (<= 12 hours) from older jobs and Pending Verification
             const newJobs = filtered
                 .filter(j => isNewJobWithin4Hours(j) && j.status !== 'Pending Verification')
                 .sort((a, b) => new Date(b.createdIso || 0).getTime() - new Date(a.createdIso || 0).getTime());
@@ -2625,6 +2647,8 @@
 
             if (newBadge) newBadge.innerText = newJobs.length;
             if (otherBadge) otherBadge.innerText = regularJobs.length;
+            const pendingVerifyFilteredCount = filtered.filter(j => j.status === 'Pending Verification').length;
+            if (pendingVerifyBadge) pendingVerifyBadge.innerText = `${pendingVerifyFilteredCount} Pending Verification`;
 
             if (activeViewMode === 'kanban') {
                 renderKanbanBoard(newJobs, regularJobs);
@@ -2636,7 +2660,7 @@
                         <tr>
                             <td colspan="9" class="text-center py-5 text-slate-500 font-medium">
                                 <i class="fa-regular fa-clock text-lg mb-1 text-slate-600 block"></i>
-                                No new active work orders raised within the last 4 hours match the criteria.
+                                No new active work orders raised within the last 12 hours match the criteria.
                             </td>
                         </tr>
                     `;
@@ -2652,7 +2676,7 @@
                     <tr>
                         <td colspan="9" class="text-center py-8 text-slate-500 font-medium">
                             <i class="fa-solid fa-clipboard-check text-2xl mb-2 text-slate-600 block"></i>
-                            No earlier (&gt; 4 hours) or pending verification work orders match the criteria.
+                            No earlier (&gt; 12 hours) or pending verification work orders match the criteria.
                         </td>
                     </tr>
                 `;
@@ -2755,7 +2779,7 @@
             if (colNew4h) {
                 colNew4h.innerHTML = newJobs.length
                     ? newJobs.map(j => renderCard(j, true)).join('')
-                    : '<div class="col-span-full text-xs text-slate-500 text-center py-4">No new jobs raised within the last 4 hours</div>';
+                    : '<div class="col-span-full text-xs text-slate-500 text-center py-4">No new jobs raised within the last 12 hours</div>';
             }
             colAssigned.innerHTML = assigned.length ? assigned.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
             colInProgress.innerHTML = inProgress.length ? inProgress.map(j => renderCard(j, false)).join('') : '<div class="text-xs text-slate-500 text-center py-6">No jobs</div>';
@@ -2853,14 +2877,74 @@
         }
 
         /* ================= MANAGEMENT DASHBOARD & ANALYTICS ================= */
+        function getMonthKeyFromTimestamp(ts) {
+            const d = new Date(ts);
+            if (isNaN(d.getTime())) return null;
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
+
+        function formatMonthLabel(monthKey) {
+            if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey;
+            const [y, m] = monthKey.split('-').map(Number);
+            const d = new Date(y, m - 1, 1);
+            return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+        }
+
+        function populateMgmtMonthOptions() {
+            const sel = document.getElementById('mgmt-time-filter');
+            if (!sel) return;
+
+            const currentVal = mgmtTimeFilter || sel.value || 'ALL';
+            const monthSet = new Set();
+
+            // Always include the last 3 months (e.g., October, November, December)
+            const now = new Date();
+            for (let i = 0; i < 3; i++) {
+                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                monthSet.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+            }
+
+            // Include any months found in completed or active jobs
+            [...completedJobs, ...activeJobs].forEach(j => {
+                const key = getMonthKeyFromTimestamp(getJobTimestamp(j));
+                if (key) monthSet.add(key);
+            });
+
+            const sortedMonths = Array.from(monthSet).sort().reverse();
+
+            sel.innerHTML = `
+                <option value="ALL" class="bg-factory-900">All Time History</option>
+                <option value="DAILY" class="bg-factory-900">Today (Daily Average)</option>
+                <option value="WEEKLY" class="bg-factory-900">This Week (Weekly Average)</option>
+                <option value="MONTHLY" class="bg-factory-900">This Month (Monthly Average)</option>
+                <optgroup label="Monthly Breakdown" class="bg-factory-900 text-slate-400">
+                    ${sortedMonths.map(k => `<option value="MONTH:${k}" class="bg-factory-900 text-slate-200">${formatMonthLabel(k)}</option>`).join('')}
+                </optgroup>
+            `;
+
+            if (Array.from(sel.options).some(opt => opt.value === currentVal)) {
+                sel.value = currentVal;
+            } else {
+                sel.value = 'ALL';
+                mgmtTimeFilter = 'ALL';
+            }
+        }
+
         function handleMgmtTimeFilterChange() {
             const sel = document.getElementById('mgmt-time-filter');
             if (sel) mgmtTimeFilter = sel.value;
 
             let periodText = 'All Time';
+            let isSpecificMonth = false;
             if (mgmtTimeFilter === 'DAILY') periodText = 'Today (Daily Average)';
             else if (mgmtTimeFilter === 'WEEKLY') periodText = 'This Week (Weekly Average)';
             else if (mgmtTimeFilter === 'MONTHLY') periodText = 'This Month (Monthly Average)';
+            else if (mgmtTimeFilter.startsWith('MONTH:')) {
+                periodText = formatMonthLabel(mgmtTimeFilter.replace('MONTH:', ''));
+                isSpecificMonth = true;
+            }
 
             document.querySelectorAll('.mgmt-period-label').forEach(el => {
                 el.innerText = periodText;
@@ -2878,6 +2962,9 @@
                 } else if (mgmtTimeFilter === 'MONTHLY') {
                     costTitle.innerText = 'Monthly Average Spend';
                     costSubtext.innerText = 'monthly rate';
+                } else if (isSpecificMonth) {
+                    costTitle.innerText = `${periodText} Spend`;
+                    costSubtext.innerText = 'spare parts & labor';
                 } else {
                     costTitle.innerText = 'Total Maintenance Spend';
                     costSubtext.innerText = 'spare parts & labor';
@@ -2926,6 +3013,10 @@
                 if (mgmtTimeFilter === 'DAILY') return jobTime >= startOfToday;
                 if (mgmtTimeFilter === 'WEEKLY') return jobTime >= startOfWeek;
                 if (mgmtTimeFilter === 'MONTHLY') return jobTime >= startOfMonth;
+                if (mgmtTimeFilter.startsWith('MONTH:')) {
+                    const targetMonth = mgmtTimeFilter.replace('MONTH:', '');
+                    return getMonthKeyFromTimestamp(jobTime) === targetMonth;
+                }
                 return true;
             });
         }
@@ -4015,7 +4106,7 @@
         }
 
         function exportActiveCSV() {
-            const headers = ['Ticket ID', 'Machine Name', 'Machine ID', 'Section / Zone', 'Created Dept', 'Category', 'Task Description', 'Priority', 'Status', 'Assigned Technicians', 'Live Duration (Mins)', 'Window (<4h)'];
+            const headers = ['Ticket ID', 'Machine Name', 'Machine ID', 'Section / Zone', 'Created Dept', 'Category', 'Task Description', 'Priority', 'Status', 'Assigned Technicians', 'Live Duration (Mins)', 'Window (<12h)'];
             const rows = activeJobs.map(j => [
                 `"${j.id}"`,
                 `"${j.equipmentName}"`,
@@ -4028,7 +4119,7 @@
                 `"${j.status}"`,
                 `"${getJobTechs(j).join(', ')}"`,
                 calculateLiveElapsedMins(j),
-                `"${isNewJobWithin4Hours(j) && j.status !== 'Pending Verification' ? 'New (<4h)' : 'Standard (>4h)'}"`
+                `"${isNewJobWithin4Hours(j) && j.status !== 'Pending Verification' ? 'New (<12h)' : 'Standard (>12h)'}"`
             ]);
             const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
             downloadCSV(csv, `Active_Work_Orders_${new Date().toISOString().slice(0,10)}.csv`);
@@ -4777,6 +4868,7 @@
             });
 
             if (tabName === 'management') {
+                populateMgmtMonthOptions();
                 updateManagementDashboard();
                 renderAnalyticsTables();
                 setTimeout(() => initCharts(), 100);
@@ -4807,6 +4899,7 @@
             renderWeekendOtJobs();
             renderEquipmentGrid();
             renderTechnicianWorkload();
+            populateMgmtMonthOptions();
             updateManagementDashboard();
             renderAnalyticsTables();
             updateCharts();
